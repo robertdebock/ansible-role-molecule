@@ -10,8 +10,13 @@ _molecule_requirements:
     - python3-devel
     - openssl-devel
     - ansible
+  # EL 10 has no ansible package, only ansible-core.
+  RedHat-10:
+    - python3-devel
+    - openssl-devel
+    - ansible-core
   Suse:
     - python3-devel
     - ansible
 
-molecule_requirements: "{{ _molecule_requirements[ansible_facts['os_family']] | default(_molecule_requirements['default']) }}"
+molecule_requirements: "{{ _molecule_requirements[ansible_facts['os_family'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_molecule_requirements[ansible_facts['os_family']] | default(_molecule_requirements['default'])) }}"
